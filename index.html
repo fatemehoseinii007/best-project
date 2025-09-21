@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>plus-project</title>
+    <script src="https://unpkg.com/axios@1.6.7/dist/axios.min.js"></script>
+    <style>
+        body{
+            background-color: #a9a9a91a;
+        }
+        .container{
+            width: 40rem;
+            height: 20rem;
+            background-color: #fff;
+            margin-right: auto;
+            margin-left: auto;
+            margin-top: 4rem;
+            padding: 2rem;
+            box-shadow: 0 0 8px 0 grey;
+            border-radius: 1.5rem;
+        }
+        .first__section{
+            display: flex;
+            /* justify-content: space-between; */
+            gap: 0.5rem;
+        }
+        .first__section input{
+            width: 20rem;
+            height: 1.2rem;
+            background-color: rgb(240, 193, 218);
+            border: 0;
+            outline: 0;
+            border-radius: 0.3rem;
+            padding: 0.9rem;
+        }
+        .first__section button{
+            all: unset;
+            width: 5rem;
+            height: 3rem;
+            background-color: rgb(241, 51, 140);
+            text-align: center;
+            border-radius: 0.3rem;
+        }
+        .second__section{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .degree{
+            font-size: 4rem;
+        }
+        .degree__title p{
+            line-height: 0.5rem;
+        }
+        .degree__title b,
+        h1{
+            color: rgb(234, 26, 96);
+        }
+        .degree__title p{
+            color: grey;
+        }
+        .degree p{
+            color: rgb(234, 26, 96);
+        }
+        .footer{
+            color: grey;
+        }
+        .footer a{
+            color: rgb(218, 83, 106);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <section class="first__section">
+        <input type="text" placeholder="Enter a city...">
+        <button>search</button>
+    </section>
+    <section class="second__section">
+    <div class="degree__title">
+        <h1>IRAN</h1>
+        <p>sunday <data id="date">14:54</data>,moderate rain</p>
+        <p>Humidity:<b>87%</b>,Wind:<b>7km/h</b></p>
+    </div>
+    <div class="degree" id="degree">
+        <p>☀ <b>14◦</b></p>
+    </div>
+
+    </section>
+    <p class="footer">
+        This project was coded by <a href="#">Fatemeh sadat Hoseini</a> and is on <a href="#">GitHub</a>and <a href="#">Husted on Netlify</a>
+    </p>
+
+</div>
+</body>
+
+  <script>
+    let button=document.querySelector("button");
+    let input=document.querySelector("input");
+    let header=document.querySelector(".degree__title h1");
+
+    function change(){
+        let myApi="c788bbe4fbob842f25a727737f00tc5e";
+
+    let Url = `https://api.shecodes.io/weather/v1/current?query=${input.value}&key=${myApi}&units=metric`;
+
+axios.get(Url).then(changeDegree);
+
+      if(input.value!==null){
+        header.innerHTML=input.value
+      }
+      if(input.value.length<=2){
+        alert("please inter a country!!!")
+      }
+    };
+
+    button.addEventListener("click",change);
+
+    let now = new Date();
+    let hours = now.getHours();
+    let minutes = now.getMinutes();
+
+    if (hours < 10) {
+      hours = "0" + hours;
+    }
+    if (minutes < 10) {
+      minutes = "0" + minutes;
+    }  
+    
+    let date = document.getElementById("date")
+    date.textContent =  hours + ":" + minutes
+
+
+
+function changeDegree(Response){
+    let degree=document.querySelector("#degree b");
+    let temperature=Response.data.temperature.current;
+    degree.innerHTML=temperature
+};
+
+</script>
+
+</html>
